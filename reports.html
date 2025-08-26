@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - eDaftar Surat SKRP GET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-envelope-open-text me-2"></i>
+                eDaftar Surat SKRP GET
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>
+                            Utama
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-bar me-1"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reports.html">
+                            <i class="fas fa-file-alt me-1"></i>
+                            Laporan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="settings.html">
+                            <i class="fas fa-cog me-1"></i>
+                            Tetapan
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <span class="navbar-text">
+                        <i class="fas fa-user-circle me-2"></i>
+                        <span class="user-role-badge" id="currentUserRole">GB</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h2 class="mb-3">
+                            <i class="fas fa-file-alt me-2"></i>
+                            Laporan dan Analisis
+                        </h2>
+                        <p class="text-muted">Jana laporan terperinci dan analisis data surat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Filters -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-filter me-2"></i>
+                            Penapis Laporan
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="reportFiltersForm">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label for="reportType" class="form-label">Jenis Laporan</label>
+                                    <select class="form-select" id="reportType" required>
+                                        <option value="">Pilih jenis laporan</option>
+                                        <option value="summary">Laporan Ringkasan</option>
+                                        <option value="detailed">Laporan Terperinci</option>
+                                        <option value="status">Laporan Status</option>
+                                        <option value="role">Laporan Peranan</option>
+                                        <option value="monthly">Laporan Bulanan</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="dateFrom" class="form-label">Tarikh Dari</label>
+                                    <input type="date" class="form-control" id="dateFrom">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="dateTo" class="form-label">Tarikh Hingga</label>
+                                    <input type="date" class="form-control" id="dateTo">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="suratType" class="form-label">Jenis Surat</label>
+                                    <select class="form-select" id="suratType">
+                                        <option value="">Semua</option>
+                                        <option value="masuk">Surat Masuk</option>
+                                        <option value="keluar">Surat Keluar</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label for="statusFilter" class="form-label">Status</label>
+                                    <select class="form-select" id="statusFilter">
+                                        <option value="">Semua</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Dalam Proses">Dalam Proses</option>
+                                        <option value="Selesai">Selesai</option>
+                                        <option value="Ditolak">Ditolak</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="roleFilter" class="form-label">Peranan</label>
+                                    <select class="form-select" id="roleFilter">
+                                        <option value="">Semua</option>
+                                        <option value="GB">GB</option>
+                                        <option value="GPKP">GPKP</option>
+                                        <option value="GPKHEM">GPKHEM</option>
+                                        <option value="GPKKO">GPKKO</option>
+                                        <option value="PT">PT</option>
+                                        <option value="PO">PO</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3 d-flex align-items-end">
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-search me-2"></i>
+                                            Jana Laporan
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="resetFilters()">
+                                            <i class="fas fa-undo me-2"></i>
+                                            Reset
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Content -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Hasil Laporan
+                        </h5>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary btn-sm" onclick="exportReport('pdf')">
+                                <i class="fas fa-file-pdf me-1"></i>
+                                PDF
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="exportReport('excel')">
+                                <i class="fas fa-file-excel me-1"></i>
+                                Excel
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="exportReport('csv')">
+                                <i class="fas fa-file-csv me-1"></i>
+                                CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="reportContent">
+                            <div class="text-center text-muted py-5">
+                                <i class="fas fa-chart-bar fa-3x mb-3"></i>
+                                <p>Pilih jenis laporan dan klik "Jana Laporan" untuk mula</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Charts -->
+        <div class="row mb-4" id="reportCharts" style="display: none;">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            Analisis Status
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="statusAnalysisChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Analisis Peranan
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="roleAnalysisChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Table -->
+        <div class="row mb-4" id="reportTable" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-table me-2"></i>
+                            Data Laporan
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="reportDataTable">
+                                <thead>
+                                    <tr>
+                                        <th>No. Rujukan</th>
+                                        <th>Tarikh</th>
+                                        <th>Jenis</th>
+                                        <th>Pengirim</th>
+                                        <th>Subjek</th>
+                                        <th>Status</th>
+                                        <th>Peranan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTableBody">
+                                    <!-- Data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mb-0">Menjana laporan...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

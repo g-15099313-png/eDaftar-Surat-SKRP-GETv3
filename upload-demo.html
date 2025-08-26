@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Upload - eDaftar Surat SKRP GET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-envelope-open-text me-2"></i>
+                eDaftar Surat SKRP GET
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>
+                            Utama
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-bar me-1"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reports.html">
+                            <i class="fas fa-file-alt me-1"></i>
+                            Laporan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="upload-demo.html">
+                            <i class="fas fa-upload me-1"></i>
+                            Demo Upload
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h2 class="mb-3">
+                            <i class="fas fa-cloud-upload-alt me-2"></i>
+                            Demo Muat Naik Fail
+                        </h2>
+                        <p class="text-muted">Cuba ciri-ciri muat naik fail yang dipertingkatkan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Demo -->
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-upload me-2"></i>
+                            Muat Naik Fail Surat
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="uploadDemoForm">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="demoNoRujukan" class="form-label">No. Rujukan</label>
+                                    <input type="text" class="form-control" id="demoNoRujukan" value="SM-2024-001" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="demoTarikh" class="form-label">Tarikh</label>
+                                    <input type="date" class="form-control" id="demoTarikh" value="2024-01-15" readonly>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-upload me-1"></i>
+                                    Muat Naik Fail
+                                </label>
+                                <div class="upload-area" id="uploadArea">
+                                    <div class="upload-content" id="uploadContent">
+                                        <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                        <h5 class="text-muted mb-2">Drag & Drop fail di sini</h5>
+                                        <p class="text-muted mb-2">atau</p>
+                                        <button type="button" class="btn btn-primary" onclick="document.getElementById('file').click()">
+                                            <i class="fas fa-folder-open me-2"></i>
+                                            Pilih Fail
+                                        </button>
+                                        <div class="form-text mt-3">Format yang dibenarkan: PDF, DOC, DOCX, JPG, PNG, GIF (Maksimum 10MB)</div>
+                                    </div>
+                                    <div class="upload-preview" id="uploadPreview" style="display: none;">
+                                        <div class="file-info">
+                                            <i class="fas fa-file-alt me-2"></i>
+                                            <span id="fileName"></span>
+                                            <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="removeFile()">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                        <div class="progress mt-2" id="uploadProgress" style="display: none;">
+                                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="file" class="form-control d-none" id="file" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif">
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-primary" onclick="demoUpload()">
+                                    <i class="fas fa-upload me-2"></i>
+                                    Muat Naik
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="resetDemo()">
+                                    <i class="fas fa-undo me-2"></i>
+                                    Reset
+                                </button>
+                                <button type="button" class="btn btn-info" onclick="showFileInfo()">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Info Fail
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Demo -->
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-mouse-pointer fa-3x text-primary mb-3"></i>
+                        <h5>Drag & Drop</h5>
+                        <p class="text-muted">Seret dan lepaskan fail terus ke kawasan upload</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                        <h5>Validasi Fail</h5>
+                        <p class="text-muted">Pengesahan automatik saiz dan format fail</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-eye fa-3x text-info mb-3"></i>
+                        <h5>Preview Fail</h5>
+                        <p class="text-muted">Lihat maklumat fail sebelum muat naik</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Info Display -->
+        <div class="row mt-4" id="fileInfoSection" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Maklumat Fail
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="fileInfoContent">
+                            <!-- File info will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/debug.js"></script>
+    <script src="js/upload.js"></script>
+    <script>
+        // Demo functions
+        function demoUpload() {
+            if (!fileUploader || !fileUploader.hasFile()) {
+                showToast('Sila pilih fail terlebih dahulu', 'warning');
+                return;
+            }
+            
+            const file = fileUploader.getCurrentFile();
+            showToast(`Fail "${file.name}" siap untuk dimuat naik`, 'success');
+            
+            // Simulate upload progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                fileUploader.showProgress(progress);
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        fileUploader.hideProgress();
+                        showToast('Fail berjaya dimuat naik!', 'success');
+                    }, 500);
+                }
+            }, 200);
+        }
+        
+        function resetDemo() {
+            if (fileUploader) {
+                fileUploader.removeFile();
+            }
+            document.getElementById('fileInfoSection').style.display = 'none';
+            showToast('Demo telah direset', 'info');
+        }
+        
+        function showFileInfo() {
+            if (!fileUploader || !fileUploader.hasFile()) {
+                showToast('Tiada fail dipilih', 'warning');
+                return;
+            }
+            
+            const file = fileUploader.getCurrentFile();
+            const fileInfo = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Nama Fail:</strong> ${file.name}</p>
+                        <p><strong>Saiz:</strong> ${FileUtils.formatFileSize(file.size)}</p>
+                        <p><strong>Jenis:</strong> ${file.type}</p>
+                        <p><strong>Extension:</strong> ${FileUtils.getExtension(file.name)}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Tarikh Diubah:</strong> ${new Date(file.lastModified).toLocaleString('ms-MY')}</p>
+                        <p><strong>Adakah Imej:</strong> ${FileUtils.isImage(file.name) ? 'Ya' : 'Tidak'}</p>
+                        <p><strong>Adakah Dokumen:</strong> ${FileUtils.isDocument(file.name) ? 'Ya' : 'Tidak'}</p>
+                        <p><strong>Status:</strong> <span class="badge bg-success">Sedia</span></p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('fileInfoContent').innerHTML = fileInfo;
+            document.getElementById('fileInfoSection').style.display = 'block';
+        }
+        
+        // Show toast function for demo
+        function showToast(message, type = 'info') {
+            const toast = new Toast();
+            toast.show(message, type);
+        }
+    </script>
+</body>
+</html>
